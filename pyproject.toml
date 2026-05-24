@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "finder-enhance"
+version = "0.1.0"
+description = "macOS Finder 增强工具 - 右键快速操作"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+
+[project.scripts]
+finder-enhance = "finder_enhance.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["finder_enhance"]
