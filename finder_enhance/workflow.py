@@ -17,16 +17,18 @@ def _read_script(name: str) -> str:
 
 
 def _create_info_plist(display_name: str, send_file_types: list[str]) -> dict:
+    service = {
+        "NSBackgroundColorName": "background",
+        "NSIconName": "NSActionTemplate",
+        "NSMenuItem": {"default": display_name},
+        "NSMessage": "runWorkflowAsService",
+    }
+    # 无输入服务（如 blank 右键触发的 new-file）不能声明 NSSendFileTypes，
+    # 否则 Finder 只在有选中项时才显示该服务
+    if send_file_types:
+        service["NSSendFileTypes"] = send_file_types
     return {
-        "NSServices": [
-            {
-                "NSBackgroundColorName": "background",
-                "NSIconName": "NSActionTemplate",
-                "NSMenuItem": {"default": display_name},
-                "NSMessage": "runWorkflowAsService",
-                "NSSendFileTypes": send_file_types,
-            }
-        ],
+        "NSServices": [service],
     }
 
 
@@ -164,6 +166,8 @@ FEATURE_CONFIGS = {
         "input_type": "com.apple.Automator.fileSystemObject",
         "input_method": 1,
     },
+    # 注意: new-file 必须声明接收 public.item 才会出现在 Finder 右键菜单——
+    # 无输入服务（无 NSSendFileTypes）只能从「服务」菜单触发，右键里完全不显示
     "new-file": {
         "display_name": "新建文件",
         "script_file": "new_file.sh",
