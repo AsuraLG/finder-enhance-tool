@@ -48,7 +48,6 @@ def cmd_status(args: argparse.Namespace) -> None:
     cfg = config.load()
     features = cfg.get("features", {})
     terminal = cfg.get("terminal", "Terminal")
-    template_dir = cfg.get("template_dir", config.TEMPLATE_DIR)
 
     print("功能           状态     已安装")
     print("-" * 40)
@@ -64,13 +63,13 @@ def cmd_status(args: argparse.Namespace) -> None:
     print(f"终端应用: {terminal}")
 
     template_count = 0
-    expanded = os.path.expanduser(template_dir)
+    expanded = os.path.expanduser(config.TEMPLATE_DIR)
     if os.path.isdir(expanded):
         template_count = len([
             f for f in os.listdir(expanded)
             if os.path.isfile(os.path.join(expanded, f))
         ])
-    print(f"模板目录: {template_dir} ({template_count} 个模板)")
+    print(f"模板目录: {config.TEMPLATE_DIR} ({template_count} 个模板)")
 
 
 def cmd_sync(args: argparse.Namespace) -> None:
@@ -107,9 +106,7 @@ def cmd_config_terminal(args: argparse.Namespace) -> None:
 
 
 def cmd_config_template_dir(args: argparse.Namespace) -> None:
-    cfg = config.load()
-    template_dir = cfg.get("template_dir", config.TEMPLATE_DIR)
-    expanded = os.path.expanduser(template_dir)
+    expanded = os.path.expanduser(config.TEMPLATE_DIR)
     print(f"模板目录: {expanded}")
 
     if os.path.isdir(expanded):
@@ -151,7 +148,7 @@ def cmd_install(args: argparse.Namespace) -> None:
         print(f"  - {config.FEATURE_DISPLAY_NAMES[f]}")
     print()
     print(f"模板目录: {config.TEMPLATE_DIR}")
-    print("将模板文件放入此目录即可在「新建文件」中使用")
+    print("将模板文件放入此目录，命名如「Python 脚本.py」：选择框显示主干，新建文件用其扩展名")
 
 
 def cmd_uninstall(args: argparse.Namespace) -> None:

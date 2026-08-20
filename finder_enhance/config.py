@@ -22,7 +22,6 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "new-file": True,
     },
     "terminal": "Terminal",
-    "template_dir": TEMPLATE_DIR,
 }
 
 
