@@ -40,3 +40,4 @@ uv venv && uv pip install -e .
 - `BundleIdentifier: com.apple.RunShellScript`（非 com.apple.Automator.RunShellScript）
 - 剪贴板操作用 `osascript` 而非 `pbcopy`（Automator 环境限制）
 - 安装后需用户在系统设置中手动启用快速操作
+- 无输入服务（Info.plist 不写 NSSendFileTypes + inputTypeIdentifier 用 com.apple.Automator.nothing）只能从「服务」菜单触发，**Finder 右键菜单完全不显示**（右键只显示 NSSendFileTypes 匹配当前选中项的服务）——已真机验证，勿再用于需要右键触发的功能
