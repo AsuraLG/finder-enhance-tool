@@ -25,3 +25,9 @@ build/
 
 # OMC state
 .omc/
+
+# 计划与工作区文档（本地）
+docs/
+
+# Superpowers SDD 工作区（本地）
+.superpowers/
